@@ -206,10 +206,10 @@ footer .fbrand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-si
 
         <div class="buy-card">
           <div class="price-row">
-            <div class="price"><span data-price>$15</span> <small>USD</small></div>
-            <span class="preview-tag">Preview price</span>
+            <div class="price"><span data-price>$4.99</span> <small>USD</small></div>
+            
           </div>
-          <p class="buy-note">One-time payment. No subscription, no Patreon, no middleman shop — you buy it here, straight from SuperBrineTK. Final price confirmed when checkout opens.</p>
+          <p class="buy-note">One-time payment. No subscription, no Patreon, no middleman shop — you buy it here, straight from SuperBrineTK.</p>
           <button class="btn" type="button" disabled aria-disabled="true">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             Checkout opens after payment setup
@@ -278,7 +278,7 @@ footer .fbrand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-si
       <p>From payment to walking into your lounge in about two minutes. Delivery is automatic — nobody has to be awake for your code to arrive.</p>
     </div>
     <ol class="steps">
-      <li><div class="num">01</div><h3>Pay</h3><p>Check out securely by card on this page. One payment, <span data-price>$15</span> USD preview price.</p></li>
+      <li><div class="num">01</div><h3>Pay</h3><p>Check out securely by card on this page. One payment, <span data-price>$4.99</span> USD.</p></li>
       <li><div class="num">02</div><h3>Code by email</h3><p>Your activation code is emailed to you instantly, the moment payment clears.</p></li>
       <li><div class="num">03</div><h3>Download the app</h3><p>Grab the Tekken Lounge Control Panel from the link in your email.</p></li>
       <li><div class="num">04</div><h3>Activate</h3><p>Enter your code in the app. It locks to your PC — one code, one computer.</p></li>
@@ -365,7 +365,7 @@ footer .fbrand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-si
       <h3>Try a price</h3>
       <div class="price-lab">
         <label for="priceInput">Price (USD)</label>
-        <input id="priceInput" type="number" min="1" max="999" step="1" value="15" inputmode="numeric">
+        <input id="priceInput" type="number" min="1" max="999" step="0.01" value="4.99" inputmode="numeric">
         <span class="nets" id="netLine"></span>
       </div>
       <p style="margin-top:10px">Typing here updates the price everywhere on this page so you can preview it. To make a price permanent, change the one <code>PRICE_USD</code> value in the page config.</p>
@@ -405,7 +405,7 @@ footer .fbrand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-si
 
       <h3>Needed from you to go live</h3>
       <ul>
-        <li><b>Final price</b> — the page shows a $15 preview placeholder.</li>
+        <li><b>Price</b> — $4.99 USD, one-time payment.</li>
         <li><b>Creem account</b> — sign up, identity verification, and an Egyptian bank account for payouts (store review typically 1–2 working days; a domain for the shop helps approval).</li>
         <li>Then: connect checkout + webhook, switch the button on, and this preview becomes the real store.</li>
       </ul>
@@ -417,7 +417,7 @@ footer .fbrand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-si
 <footer>
   <div class="wrap">
     <div class="fbrand">SUPERBRINETK</div>
-    <div>Anime Lounge (Customizable) — mod v1.0.111 · Tekken Lounge Control Panel v1.0.17 · <span data-price>$15</span> USD preview price, final price at checkout launch.</div>
+    <div>Anime Lounge (Customizable) — mod v1.0.111 · Tekken Lounge Control Panel v1.0.17 · <span data-price>$4.99</span> USD.</div>
     <div>Fan-made mod. Not affiliated with, endorsed by, or connected to Bandai Namco Entertainment. Tekken 8 and Tekken Fight Lounge are trademarks of Bandai Namco Entertainment Inc. You need your own copy of Tekken 8 to use this mod.</div>
     <div>Support: <a href="https://discord.com/invite/5cdFyqgjAZ" target="_blank" rel="noopener">discord.com/invite/5cdFyqgjAZ</a></div>
   </div>
@@ -426,10 +426,10 @@ footer .fbrand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-si
 <script>
 /* ============================================================
    SHOP CONFIG — edit the price here, in this one spot.
-   PRICE_USD is a PREVIEW placeholder until checkout goes live.
+   PRICE_USD is the final price: $4.99 USD.
    ============================================================ */
 var SHOP_CONFIG = {
-  PRICE_USD: 15,                 /* <-- final price goes here */
+  PRICE_USD: 4.99,               /* final price: $4.99 USD */
   CURRENCY: "USD",
   CHECKOUT_LIVE: false           /* flip to true once payment is connected */
 };
