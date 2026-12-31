@@ -1,44 +1,95 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SuperBrineTK — Tekken 8 Pro, Alisa Specialist, Mod Creator</title><meta name="description" content="SuperBrine is Egypt's Alisa specialist: God of Destruction Infinity, #1 Alisa in the world, streamer, coach and Tekken 8 mod creator."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--ink:#f4f1ff;--muted:#c9c2e8;--pink:#ff2e88;--violet:#7c3aed;--cyan:#22d3ee;--gold:#ffb020;--panel:rgba(24,16,52,.72);--line:rgba(167,139,250,.28)}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.55;background:radial-gradient(1100px 620px at 85% -10%,rgba(34,211,238,.34),transparent 60%),radial-gradient(1000px 700px at -10% 18%,rgba(255,46,136,.36),transparent 58%),radial-gradient(900px 900px at 55% 115%,rgba(124,58,237,.5),transparent 62%),linear-gradient(160deg,#160a33,#2a0f4d 38%,#3d1059 62%,#0d1b4c);background-attachment:fixed}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;line-height:.95}
-a{color:var(--cyan)}.wrap{max-width:1160px;margin:auto;padding:0 20px}
-.topbar{border-bottom:1px solid var(--line);background:rgba(13,7,34,.6);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
-.topbar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.brand{font-family:"Barlow Condensed";font-weight:800;font-size:26px;letter-spacing:.06em;color:#fff;text-decoration:none}
-.brand em{font-style:normal;background:linear-gradient(90deg,var(--pink),#c084fc,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:9px 12px;border-radius:10px}nav a:hover,nav a.on{color:#fff;background:rgba(124,58,237,.4)}
-.hero{padding:64px 0 34px}.badge{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ffd7ea;background:rgba(255,46,136,.16);border:1px solid rgba(255,46,136,.45);padding:6px 12px;border-radius:999px}
-h1{font-size:clamp(54px,8vw,104px);margin:16px 0 10px;font-weight:800}.grad{background:linear-gradient(92deg,#ff5da2,#c084fc 48%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--muted);font-size:20px;max-width:38em}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.btn{display:inline-block;font-family:"Barlow Condensed";font-weight:700;font-size:21px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-radius:14px;padding:13px 22px;background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff}.btn.alt{background:rgba(124,58,237,.25);border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px)}.card h3{font-size:28px;margin:0 0 8px}.card p{color:var(--muted);margin:0 0 12px}.big{font-family:"Barlow Condensed";font-size:46px;font-weight:800}
-section{padding:30px 0}h2{font-size:clamp(36px,5vw,54px);margin:0 0 14px}
-img.shot{width:100%;border-radius:22px;border:1px solid rgba(192,132,252,.5)}
-table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:18px;overflow:hidden}td,th{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left}th{font-family:"Barlow Condensed";text-transform:uppercase;font-size:20px}
-footer{margin-top:52px;border-top:1px solid var(--line);background:rgba(13,7,34,.55);color:#9a92c4}footer .wrap{padding:26px 20px 36px}
-@media(max-width:860px){.grid,.grid2{grid-template-columns:1fr}nav{margin-left:0}}
+<title>SuperBrineTK — Tekken 8 Pro, Alisa Specialist, Mod Creator</title><meta name="description" content="SuperBrine is Egypt's Alisa specialist: God of Destruction Infinity, #1 Alisa in the world, tournament champion, streamer, coach and Tekken 8 mod creator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0a0d;--panel:#141419;--panel2:#1b1b22;--ink:#f5f3ee;--muted:#b8b4ac;--red:#e1062c;--red2:#ff2e4d;--gold:#f5b921;--line:#2a2a33}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em;font-weight:400}
+a{color:var(--red2)}img{max-width:100%;display:block}
+.wrap{max-width:1220px;margin:auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(10,10,13,.92);backdrop-filter:blur(10px);border-bottom:3px solid var(--red)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-family:Anton;font-size:27px;color:#fff;text-decoration:none;letter-spacing:.04em}
+.brand em{font-style:normal;color:var(--red2)}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:10px 13px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+nav a:hover,nav a.on{color:#fff;background:var(--red)}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,10,13,.97) 42%,rgba(10,10,13,.25) 75%),repeating-linear-gradient(-55deg,transparent 0 46px,rgba(225,6,44,.07) 46px 48px)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 0}
+h1{font-size:clamp(58px,8.5vw,118px);margin:18px 0 8px}
+h1 .red{color:var(--red2)}h1 .outline{color:transparent;-webkit-text-stroke:2px #f5f3ee}
+.lede{color:var(--muted);font-size:20px;max-width:36em}
+.hero-photo{height:640px;object-fit:cover;object-position:top center;width:100%;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 54px}
+.btn{display:inline-block;font-family:Anton;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:15px 26px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn:hover{background:var(--red2)}.btn.alt{background:#22222b;box-shadow:inset 0 0 0 1px var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--panel)}
+.stat{padding:26px 22px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat .n{font-family:Anton;font-size:44px;color:#fff}.stat .n span{color:var(--red2)}
+.stat p{margin:2px 0 0;color:var(--muted);font-size:15px}
+section{padding:58px 0}
+h2{font-size:clamp(40px,5.5vw,64px);margin:14px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);padding:26px}
+.card h3{font-size:30px;margin:0 0 8px}.card p{color:var(--muted);margin:0 0 14px}
+.card img{margin:-26px -26px 20px;width:calc(100% + 52px);height:230px;object-fit:cover}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{width:100%;height:100%;max-height:560px;object-fit:cover;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+.rank{max-width:520px;width:100%;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+td,th{padding:15px 18px;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:Anton;text-transform:uppercase;letter-spacing:.06em;background:#1e0a10;color:#fff}
+td:first-child{font-family:Anton;font-size:22px;color:var(--gold);white-space:nowrap}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery figure{margin:0;position:relative;overflow:hidden}
+.gallery img{width:100%;height:300px;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-weight:700;font-size:14px}
+.banner{background:linear-gradient(95deg,#3d020d,var(--red) 60%,#7a0318);padding:44px 0}
+.banner h2{margin:0 0 8px}.banner p{color:#ffd9df;max-width:44em;margin:0 0 20px}
+.banner .btn{background:#0a0a0d}
+footer{border-top:3px solid var(--red);background:#070709;color:#8f8b84}
+footer .wrap{padding:30px 22px 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#fff;font-family:Anton;letter-spacing:.05em}
+@media(max-width:900px){.hero-grid,.split,.grid,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.hero-photo{height:460px;clip-path:none}nav{margin-left:0}.stat{border-bottom:1px solid var(--line)}}
 </style></head>
 <body><header class="topbar"><div class="wrap"><a class="brand" href="/">SUPER<em>BRINE</em>TK</a><nav><a href="/" class="on">Home</a><a href="/esports/" class="">Esports</a><a href="/modding/" class="">Modding</a><a href="/tekkenanimelounge/" class="">Shop</a><a href="/socials/" class="">Socials</a></nav></div></header>
-<main class="wrap">
-<div class="hero"><span class="badge">Egypt · Tekken 8 Pro · Alisa Specialist</span>
-<h1>Super<span class="grad">Brine</span></h1>
-<p class="lede">Amar Ahmed — known as SuperBrine — is Egypt's Alisa specialist. God of Destruction Infinity, #1 Alisa in the world multiple times, tournament champion, streamer, coach, and Tekken 8 mod creator. Tekken 8 is his first Tekken, self-taught since March 2024.</p>
-<div class="btns"><a class="btn" href="/esports/">His esports story</a><a class="btn alt" href="/modding/">His mods</a><a class="btn alt" href="https://www.twitch.tv/superbrinetk_">Watch him live</a></div></div>
+
+<div class="hero"><div class="wrap hero-grid"><div>
+<span class="kicker">Cairo, Egypt · Tekken 8 Pro</span>
+<h1>Super<span class="red">Brine</span><br><span class="outline">Alisa</span> Specialist</h1>
+<p class="lede">Amar Ahmed — known as SuperBrine — is Egypt's Alisa specialist. God of Destruction Infinity, #1 Alisa in the world, tournament champion, streamer, coach, and Tekken 8 mod creator.</p>
+<img class="rank" src="/assets/rank-infinity.jpg" alt="God of Destruction Infinity rank">
+<div class="btns"><a class="btn" href="/esports/">His esports story</a><a class="btn alt" href="/modding/">His mods</a><a class="btn alt" href="https://www.twitch.tv/superbrinetk_">Watch him live</a></div>
+</div><img class="hero-photo" src="/assets/hero-egypt.jpg" alt="SuperBrine representing Egypt at the Arab Esports League"></div></div>
+<div class="stats wrap" style="padding:0">
+<div class="stat"><div class="n">GoD <span>∞</span></div><p>God of Destruction Infinity — the highest rank in Tekken 8</p></div>
+<div class="stat"><div class="n"><span>#1</span> Alisa</div><p>Top of the worldwide Alisa leaderboard, secured many times</p></div>
+<div class="stat"><div class="n">5<span>×</span> Titles</div><p>First-place finishes across Egypt, Africa and online majors</p></div>
+<div class="stat"><div class="n">2024</div><p>His first Tekken. Self-taught from March 2024 to the top</p></div></div>
+<section><div class="wrap"><span class="kicker">What he does</span><h2>Competes. Creates. Coaches.</h2>
 <div class="grid">
-<div class="card"><div class="big">GoD ∞</div><h3>God of Destruction Infinity</h3><p>The highest rank in Tekken 8, reached with Alisa Bosconovitch.</p></div>
-<div class="card"><div class="big">#1 Alisa</div><h3>Best in the world</h3><p>Secured #1 Alisa in the world many times — at least a Top 5 Alisa on the planet.</p></div>
-<div class="card"><div class="big">5× Champion</div><h3>Tournament titles</h3><p>Five 1st-place titles across Egypt, Africa and online majors, plus national-team duty for Egypt.</p></div>
-</div>
-<section><h2>What he does</h2><div class="grid">
-<div class="card"><h3>Competes</h3><p>Ranked, brackets and the road to the Tekken World Tour Final and the Esports World Cup, carrying Egypt with him.</p><a href="/esports/">Esports →</a></div>
-<div class="card"><h3>Creates mods</h3><p>Free Alisa effect mods and the Anime Lounge (Customizable) — a full anime rebuild of the Tekken Fight Lounge.</p><a href="/modding/">Modding →</a></div>
-<div class="card"><h3>Streams &amp; coaches</h3><p>Live on Twitch, videos on YouTube, and Alisa coaching for players who want his system: flowcharts and audio reads.</p><a href="/socials/">Socials →</a></div>
-</div></section>
-<section><h2>The blindfolded climb</h2><p class="lede">In 2026 he climbed from Beginner to God of Destruction 100% blindfolded, live on stream over seven broadcasts — Alisa only, navigated by sound alone. The run went viral and was covered by IGN, Dexerto and EventHubs.</p>
-<div class="btns"><a class="btn alt" href="https://www.dexerto.com/tekken/tekken-8-player-reaches-highest-ranks-while-blindfolded-3415710/">Dexerto</a><a class="btn alt" href="https://www.eventhubs.com/news/2026/oct/06/tekken-8-blindfold-rank-achievement/">EventHubs</a></div></section>
-<section><h2>Anime Lounge</h2><img class="shot" src="/assets/lounge.jpg" alt="Anime Lounge in Tekken 8"><p class="lede">His paid lounge mod: an anime hangout with a stage screen playing an anime film, sound that follows the player, and a control panel app.</p><div class="btns"><a class="btn" href="/tekkenanimelounge/">See the shop page</a></div></section>
-</main>
-<footer><div class="wrap"><b>SUPERBRINETK</b> · Tekken 8 pro · Alisa specialist · Egypt<br>Fan-made content. Tekken 8 belongs to Bandai Namco. Not affiliated with Bandai Namco.</div></footer></body></html>
+<div class="card"><img src="/assets/ess-headset.jpg" alt="SuperBrine competing on stage"><h3>Competes</h3><p>Ranked, brackets and the road to the Tekken World Tour Final and the Esports World Cup — carrying Egypt with him.</p><a href="/esports/">Esports →</a></div>
+<div class="card"><img src="/assets/lounge-beach.jpg" alt="Anime Lounge beach under a red sky"><h3>Creates mods</h3><p>Free Alisa effect mods and the Anime Lounge (Customizable) — a full anime rebuild of the Tekken Fight Lounge.</p><a href="/modding/">Modding →</a></div>
+<div class="card"><img src="/assets/trophy.jpg" alt="SuperBrine holding his Insomnia Egypt first-place prize"><h3>Streams &amp; coaches</h3><p>Live on Twitch, videos on YouTube, and Alisa coaching built on his system: flowcharts and audio reads.</p><a href="/socials/">Socials →</a></div>
+</div></div></section>
+<section style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap split">
+<img src="/assets/leaderboard.jpg" alt="SuperBrineTK at number one on the Alisa leaderboard">
+<div><span class="kicker">Proof, not promises</span><h2>#1 Alisa in the world</h2>
+<p class="lede">Top of the worldwide Alisa ranked leaderboard — secured multiple times, at God of Destruction Infinity. At least a Top 5 Alisa on the planet, by his record.</p>
+<div class="btns"><a class="btn" href="/esports/">See the record</a></div></div></div></section>
+<section><div class="wrap split"><div>
+<span class="kicker">The blindfolded climb</span><h2>Beginner to God of Destruction. Blindfolded.</h2>
+<p class="lede">In 2026 he climbed from Beginner to God of Destruction 100% blindfolded, live on stream over seven broadcasts — Alisa only, navigated by sound alone. The run went viral and was covered by IGN, Dexerto and EventHubs.</p>
+<div class="btns"><a class="btn alt" href="https://www.dexerto.com/tekken/tekken-8-player-reaches-highest-ranks-while-blindfolded-3415710/">Dexerto</a><a class="btn alt" href="https://www.eventhubs.com/news/2026/oct/06/tekken-8-blindfold-rank-achievement/">EventHubs</a></div>
+</div><img src="/assets/ess-stage.jpg" alt="SuperBrine walking to the stage"></div></section>
+<div class="banner"><div class="wrap"><h2>Anime Lounge (Customizable)</h2>
+<p>His lounge mod: an anime hangout with a stage screen playing an anime film, sound that follows the player, custom video, and a control panel app. $4.99.</p>
+<a class="btn" href="/tekkenanimelounge/">See the shop page</a></div></div>
+
+<footer><div class="wrap"><div><b>SUPERBRINETK</b><br>Tekken 8 pro · Alisa specialist · Cairo, Egypt</div>
+<div>Fan-made content. Tekken 8 belongs to Bandai Namco.<br>Not affiliated with Bandai Namco.</div></div></footer></body></html>
