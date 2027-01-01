@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thank you — SuperBrineTK</title><meta name="description" content="Anime Lounge (Customizable) checkout success page. Your activation code and app download appear here only after a verified purchase."><meta property="og:title" content="Thank you — SuperBrineTK"><meta property="og:description" content="Anime Lounge (Customizable) checkout success page. Your activation code and app download appear here only after a verified purchase."><meta property="og:image" content="https://superbrinetk.com/assets/mod-main.webp">
+<title>Private delivery — SuperBrineTK</title><meta name="description" content="Anime Lounge (Customizable) private delivery page. Your activation code and app download appear here only after a verified purchase."><meta property="og:title" content="Private delivery — SuperBrineTK"><meta property="og:description" content="Anime Lounge (Customizable) private delivery page. Your activation code and app download appear here only after a verified purchase."><meta property="og:image" content="https://superbrinetk.com/assets/mod-main.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png"><link rel="stylesheet" href="/assets/style.css"></head><body><div id="progress"></div><div id="glow"></div>
@@ -28,7 +28,7 @@
 <section class="success-hero"><div class="wrap"><div class="success-grid">
 <div>
 <span class="kicker">Anime Lounge (Customizable)</span>
-<h1>Thank <span class="grad">you!</span></h1>
+<h1 id="success-title">Private <span class="grad">delivery</span></h1>
 <p class="lede" id="status">Checking for a verified checkout…</p>
 <div class="success-card locked" id="claim-card">
 <span class="success-badge" id="claim-badge">🔒 Private delivery</span>
@@ -62,6 +62,8 @@ function claim(){
  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
  .then(function(x){
   if(x.ok&&x.j.key&&typeof x.j.app_download==='string'&&x.j.app_download.indexOf('https://anime-lounge-license.superbrinetk.workers.dev/claim/app?')===0){
+   document.getElementById('success-title').innerHTML='Thank <span class="grad">you!</span>';
+   document.title='Thank you — SuperBrineTK';
    status.textContent='Payment confirmed — your private delivery is ready.';
    document.getElementById('claim-badge').textContent='✓ Verified purchase';
    document.getElementById('claim-card').classList.remove('locked');
