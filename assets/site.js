@@ -10,5 +10,13 @@ const lb=document.getElementById('lightbox');
 document.querySelectorAll('.gallery figure,.zoom').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('open')}));
 lb.addEventListener('click',()=>lb.classList.remove('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const navItem=document.querySelector('.nav-item.has-dropdown');
+if(navItem){const navToggle=navItem.querySelector('.nav-toggle');
+const closeNav=()=>{navItem.classList.remove('open');navToggle.setAttribute('aria-expanded','false')};
+navToggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=navItem.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(open))});
+document.addEventListener('click',e=>{if(!navItem.contains(e.target))closeNav()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();navToggle.focus()}});
+navItem.querySelectorAll('.nav-menu a').forEach(a=>a.addEventListener('click',closeNav));}
+
 
 
