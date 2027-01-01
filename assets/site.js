@@ -10,3 +10,9 @@ const lb=document.getElementById('lightbox');
 document.querySelectorAll('.gallery figure,.zoom').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('open')}));
 lb.addEventListener('click',()=>lb.classList.remove('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+// Creem checkout: swap Buy buttons from Patreon fallback once Worker is ready.
+(function(){var btns=document.querySelectorAll('.buy-creem');if(!btns.length)return;
+fetch('https://anime-lounge-license.superbrinetk.workers.dev/healthz').then(function(r){return r.json()})
+.then(function(h){if(h&&h.creem_ready){btns.forEach(function(a){a.href=a.dataset.buy;a.removeAttribute('target')})}})
+.catch(function(){});})();
