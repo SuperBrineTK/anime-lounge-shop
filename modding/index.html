@@ -1,85 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tekken 8 Modding — SuperBrineTK</title><meta name="description" content="Free Alisa mods and Anime Lounge (Customizable) by SuperBrineTK. Mod commissions open.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekken 8 Modding — SuperBrineTK</title><meta name="description" content="SuperBrine's Tekken 8 mods: Anime Lounge (Customizable) and free Alisa effect mods. Commissions open."><meta property="og:title" content="Tekken 8 Modding — SuperBrineTK"><meta property="og:description" content="SuperBrine's Tekken 8 mods: Anime Lounge (Customizable) and free Alisa effect mods. Commissions open."><meta property="og:image" content="https://superbrinetk.com/assets/mod-main.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
-:root{--bg:#0a0a0d;--panel:#141419;--panel2:#1b1b22;--ink:#f5f3ee;--muted:#b8b4ac;--red:#e1062c;--red2:#ff2e4d;--gold:#f5b921;--line:#2a2a33}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6}
-h1,h2,h3,.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em;font-weight:400}
-a{color:var(--red2)}img{max-width:100%;display:block}
-.wrap{max-width:1220px;margin:auto;padding:0 22px}
-.topbar{position:sticky;top:0;z-index:30;background:rgba(10,10,13,.92);backdrop-filter:blur(10px);border-bottom:3px solid var(--red)}
-.topbar .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.brand{font-family:Anton;font-size:27px;color:#fff;text-decoration:none;letter-spacing:.04em}
-.brand em{font-style:normal;color:var(--red2)}
-nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:10px 13px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-nav a:hover,nav a.on{color:#fff;background:var(--red)}
-.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,10,13,.97) 42%,rgba(10,10,13,.25) 75%),repeating-linear-gradient(-55deg,transparent 0 46px,rgba(225,6,44,.07) 46px 48px)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 0}
-h1{font-size:clamp(58px,8.5vw,118px);margin:18px 0 8px}
-h1 .red{color:var(--red2)}h1 .outline{color:transparent;-webkit-text-stroke:2px #f5f3ee}
-.lede{color:var(--muted);font-size:20px;max-width:36em}
-.hero-photo{height:640px;object-fit:cover;object-position:top center;width:100%;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 54px}
-.btn{display:inline-block;font-family:Anton;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:15px 26px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.btn:hover{background:var(--red2)}.btn.alt{background:#22222b;box-shadow:inset 0 0 0 1px var(--line)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--panel)}
-.stat{padding:26px 22px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
-.stat .n{font-family:Anton;font-size:44px;color:#fff}.stat .n span{color:var(--red2)}
-.stat p{margin:2px 0 0;color:var(--muted);font-size:15px}
-section{padding:58px 0}
-h2{font-size:clamp(40px,5.5vw,64px);margin:14px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);padding:26px}
-.card h3{font-size:30px;margin:0 0 8px}.card p{color:var(--muted);margin:0 0 14px}
-.card img{margin:-26px -26px 20px;width:calc(100% + 52px);height:230px;object-fit:cover}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.split img{width:100%;height:100%;max-height:560px;object-fit:cover;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
-.rank{max-width:520px;width:100%;margin:10px 0}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
-td,th{padding:15px 18px;border-bottom:1px solid var(--line);text-align:left}
-th{font-family:Anton;text-transform:uppercase;letter-spacing:.06em;background:#1e0a10;color:#fff}
-td:first-child{font-family:Anton;font-size:22px;color:var(--gold);white-space:nowrap}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.gallery figure{margin:0;position:relative;overflow:hidden}
-.gallery img{width:100%;height:300px;object-fit:cover;transition:transform .4s}
-.gallery figure:hover img{transform:scale(1.05)}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-weight:700;font-size:14px}
-.banner{background:linear-gradient(95deg,#3d020d,var(--red) 60%,#7a0318);padding:44px 0}
-.banner h2{margin:0 0 8px}.banner p{color:#ffd9df;max-width:44em;margin:0 0 20px}
-.banner .btn{background:#0a0a0d}
-footer{border-top:3px solid var(--red);background:#070709;color:#8f8b84}
-footer .wrap{padding:30px 22px 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-footer b{color:#fff;font-family:Anton;letter-spacing:.05em}
-@media(max-width:900px){.hero-grid,.split,.grid,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.hero-photo{height:460px;clip-path:none}nav{margin-left:0}.stat{border-bottom:1px solid var(--line)}}
-</style></head>
-<body><header class="topbar"><div class="wrap"><a class="brand" href="/">SUPER<em>BRINE</em>TK</a><nav><a href="/" class="">Home</a><a href="/esports/" class="">Esports</a><a href="/modding/" class="on">Modding</a><a href="/tekkenanimelounge/" class="">Shop</a><a href="/socials/" class="">Socials</a></nav></div></header>
-
-<div class="hero"><div class="wrap hero-grid"><div>
-<span class="kicker">Tekken 8 Modding</span><h1>Built for<br><span class="red">his main.</span></h1>
-<p class="lede">He builds for Alisa, too: hand-tuned effect mods, and a full anime rebuild of the Tekken Fight Lounge with its own control panel app. He accepts Tekken 8 mod commissions — DM him on Discord: SuperBrine.</p>
-<div class="btns"><a class="btn" href="/tekkenanimelounge/">Anime Lounge shop</a><a class="btn alt" href="https://discord.com/invite/5cdFyqgjAZ">Discord server</a></div>
-</div><img class="hero-photo" src="/assets/lounge-beach.jpg" alt="Anime Lounge beach under a red sky"></div></div>
-<section><div class="wrap split">
-<img src="/assets/lounge.jpg" alt="Anime Lounge in Tekken 8">
-<div><span class="kicker">Paid mod · $4.99</span><h2>Anime Lounge (Customizable)</h2>
-<p class="lede">The lounge rebuilt as an anime hangout: anime art across the floor and walls, a red-sky beach, a stage screen playing an anime film with sound that follows the player, custom video support, and the Tekken Lounge Control Panel app. One activation code, one PC.</p>
-<div class="btns"><a class="btn" href="/tekkenanimelounge/">Shop page</a></div></div></div></section>
-<section><div class="wrap"><span class="kicker">Free mods</span><h2>For Alisa players</h2>
-<div class="grid">
-<div class="card"><h3>d/f+2 EWGF Effect</h3><p>Electric treatment for Alisa's d/f+2, tuned by hand. Free on TekkenMods and Patreon.</p><a href="https://tekkenmods.com/mod/7848/alisa-df2-ewgf-effect">TekkenMods →</a></div>
-<div class="card"><h3>b+4 Tom Scream</h3><p>A scream on b+4 counter hit. Free on TekkenMods and Patreon.</p><a href="https://tekkenmods.com/mod/7855/alisa-b4-tom-scream">TekkenMods →</a></div>
-<div class="card"><h3>Special Wakeup Golden Spark</h3><p>A golden trail on the rocket in his face-up wakeup combo, only when it hits.</p><a href="https://tekkenmods.com/mod/7859/alisa-special-wakeup-golden-spark">TekkenMods →</a></div>
-</div></div></section>
-<section><div class="wrap split"><div>
-<span class="kicker">Commissions</span><h2>Want a mod built?</h2>
-<p class="lede">He accepts Tekken 8 mod commissions. DM him on Discord: <b>SuperBrine</b>, or join his server.</p>
-<div class="btns"><a class="btn" href="https://discord.com/invite/5cdFyqgjAZ">Discord server</a><a class="btn alt" href="https://tekkenmods.com/user/94275/SuperBrine">TekkenMods profile</a><a class="btn alt" href="https://www.patreon.com/cw/SuperBrine">Patreon</a></div>
-</div><img src="/assets/lounge-beach2.jpg" alt="Anime Lounge beach"></div></section>
-
-<footer><div class="wrap"><div><b>SUPERBRINETK</b><br>Tekken 8 pro · Alisa specialist · Cairo, Egypt</div>
-<div>Fan-made content. Tekken 8 belongs to Bandai Namco.<br>Not affiliated with Bandai Namco.</div></div></footer></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div id="progress"></div><div id="glow"></div>
+<header class="topbar"><div class="wrap"><a class="brand" href="/">SUPERBRINE<em>TK</em></a><nav><a href="/" class="">Home</a><a href="/esports/" class="">Esports</a><a href="/modding/" class="on">Modding</a><a href="/tekkenanimelounge/" class="">Shop</a><a href="/socials/" class="">Socials</a></nav></div></header>
+<div class="hero"><div class="hero-bg" data-parallax="0.12" style="background-image:url(/assets/mod-posters.jpg)"></div><div class="wrap">
+<div><span class="kicker">Tekken 8 Modding</span><h1><span class="line"><span>Built for</span></span><span class="line"><span class="grad">his main.</span></span></h1><p class="lede">He builds for Alisa, too: hand-tuned effect mods, and a full anime rebuild of the Tekken Fight Lounge with its own control panel app. He accepts Tekken 8 mod commissions — DM him on Discord: SuperBrine.</p><div class="btns"><a class="btn" href="/tekkenanimelounge/">Anime Lounge shop</a><a class="btn ghost" href="https://discord.com/invite/5cdFyqgjAZ">Discord server</a></div></div>
+<figure class="hero-card" style="margin:0"><img src="/assets/mod-main.jpg" alt="Anime Lounge main hall"><figcaption>Anime Lounge main hall</figcaption></figure></div></div><div class="marquee"><div>Anime Lounge<b>✦</b>Free Alisa mods<b>✦</b>Commissions open<b>✦</b>Custom video<b>✦</b>Proximity audio<b>✦</b>Anime Lounge<b>✦</b>Free Alisa mods<b>✦</b>Commissions open<b>✦</b>Custom video<b>✦</b>Proximity audio<b>✦</b></div></div><section><div class="wrap"><div class="split">
+<img class="shot reveal" src="/assets/mod-main.jpg" alt="Anime Lounge" loading="lazy">
+<div class="reveal d1"><span class="kicker">Paid mod · $4.99</span><h2>Anime Lounge <span class="grad">(Customizable)</span></h2>
+<p>The lounge rebuilt as an anime hangout: anime art across the floor and walls, a red-sky beach, a stage screen playing an anime film with sound that follows the player, custom video support, and the Tekken Lounge Control Panel app. One activation code, one PC.</p>
+<div class="btns"><a class="btn" href="/tekkenanimelounge/">Shop page</a></div></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="kicker">Free mods</span><h2>For Alisa <span class="grad">players</span></h2></div>
+<div class="grid3">
+<div class="card reveal"><span class="tag">Free</span><h3>d/f+2 EWGF Effect</h3><p>Electric treatment for Alisa's d/f+2, tuned by hand. Free on TekkenMods and Patreon.</p><a class="more" href="https://tekkenmods.com/mod/7848/alisa-df2-ewgf-effect">TekkenMods →</a></div>
+<div class="card reveal d1"><span class="tag">Free</span><h3>b+4 Tom Scream</h3><p>A scream on b+4 counter hit. Free on TekkenMods and Patreon.</p><a class="more" href="https://tekkenmods.com/mod/7855/alisa-b4-tom-scream">TekkenMods →</a></div>
+<div class="card reveal d2"><span class="tag">Free</span><h3>Special Wakeup Golden Spark</h3><p>A golden trail on the rocket in his face-up wakeup combo, only when it hits.</p><a class="more" href="https://tekkenmods.com/mod/7859/alisa-special-wakeup-golden-spark">TekkenMods →</a></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="kicker">Gallery</span><h2>Inside the <span class="grad">lounge</span></h2></div><div class="gallery">
+<figure class="wide reveal"><img src="/assets/mod-main.jpg" alt="Anime Lounge main hall" loading="lazy"><figcaption>Anime Lounge — main hall</figcaption></figure>
+<figure class="reveal d1"><img src="/assets/mod-posters.jpg" alt="Anime posters in the lounge" loading="lazy"><figcaption>Anime posters</figcaption></figure>
+<figure class="reveal d2"><img src="/assets/mod-third.jpg" alt="Lounge gaming area" loading="lazy"><figcaption>Gaming corner</figcaption></figure>
+<figure class="wide reveal"><img src="/assets/mod-fourth.jpg" alt="Ramen street outside the lounge" loading="lazy"><figcaption>Ramen street</figcaption></figure>
+<figure class="reveal d1"><img src="/assets/mod-panel.jpg" alt="Tekken Lounge Control Panel app" loading="lazy"><figcaption>Control Panel app</figcaption></figure>
+<figure class="reveal d2"><img src="/assets/lounge-beach.jpg" alt="Red-sky beach in the lounge" loading="lazy"><figcaption>Red-sky beach</figcaption></figure></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="cta reveal"><h2>Commissions</h2>
+<p>Want a mod built? He accepts Tekken 8 mod commissions. DM him on Discord: SuperBrine, or join his server.</p>
+<div class="btns" style="justify-content:center"><a class="btn" href="https://discord.com/invite/5cdFyqgjAZ">Discord server</a><a class="btn ghost" href="https://tekkenmods.com/user/94275/SuperBrine">TekkenMods profile</a><a class="btn ghost" href="https://www.patreon.com/SuperBrine">Patreon</a></div></div></div></section>
+<footer><div class="wrap"><div><div class="foot-brand">SUPERBRINETK</div>Tekken 8 pro · Alisa specialist · Cairo, Egypt</div>
+<div>Fan-made content. Tekken 8 belongs to Bandai Namco.<br>Not affiliated with Bandai Namco.</div></div></footer>
+<div id="lightbox"><img alt="Enlarged photo"></div><script src="/assets/site.js"></script></body></html>
