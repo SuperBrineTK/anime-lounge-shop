@@ -6,30 +6,56 @@
 <header class="topbar"><div class="wrap"><a class="brand" href="/">SUPERBRINE<em>TK</em></a><nav><a href="/" class="">Home</a><a href="/esports/" class="">Esports</a><a href="/blindfold/" class="">Blindfold</a><a href="/coaching/" class="">Coaching</a><a href="/modding/" class="">Modding</a><a href="/tekkenanimelounge/" class="on">Shop</a><a href="/socials/" class="">Socials</a></nav></div></header>
 
 <style>
-.success-hero{position:relative;padding:150px 0 70px;overflow:hidden}
-.success-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,12,.94),rgba(5,5,12,.72) 55%,rgba(5,5,12,.35)),url(/assets/infinite_tsukuyomi_1.webp) center/cover}
+.success-hero{position:relative;padding:118px 0 84px;overflow:hidden;isolation:isolate}
+.success-hero:before{content:"";position:absolute;inset:-4%;z-index:-2;background:linear-gradient(90deg,rgba(5,5,12,.96),rgba(5,5,12,.78) 52%,rgba(5,5,12,.38)),url(/assets/infinite-tsukuyomi.webp) center/cover;animation:successBg 18s ease-in-out infinite alternate;will-change:transform}
+.success-hero:after{content:"";position:absolute;inset:auto -10% -55% 35%;height:70%;z-index:-1;background:radial-gradient(closest-side,rgba(255,45,120,.28),transparent);filter:blur(30px);animation:successGlow 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes successBg{from{transform:scale(1) translateY(0)}to{transform:scale(1.06) translateY(-14px)}}
+@keyframes successGlow{from{opacity:.55;transform:translateX(0)}to{opacity:1;transform:translateX(-46px)}}
+@keyframes successUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes successPop{0%{opacity:0;transform:scale(.94) translateY(14px)}60%{opacity:1;transform:scale(1.015) translateY(0)}100%{opacity:1;transform:none}}
+@keyframes successFloat{0%,100%{transform:translateY(0) rotate(.4deg)}50%{transform:translateY(-10px) rotate(-.4deg)}}
+@keyframes successPulse{0%{box-shadow:0 0 0 0 rgba(255,77,141,.45),0 30px 80px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 26px rgba(255,77,141,0),0 30px 80px rgba(0,0,0,.45)}}
 .success-hero .wrap{position:relative;z-index:1}
-.success-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
-.success-card{background:rgba(10,10,20,.82);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:30px;backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.success-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+.success-copy>*{animation:successUp .85s cubic-bezier(.2,.8,.2,1) both}
+.success-copy>*:nth-child(2){animation-delay:.1s}.success-copy>*:nth-child(3){animation-delay:.2s}.success-copy>*:nth-child(4){animation-delay:.32s}
+.success-eyebrow{margin:0 0 26px}
+#success-title{font-size:clamp(54px,7.2vw,92px);line-height:.98;margin:0 0 22px}
+.success-lede{margin:0 0 34px;max-width:560px}
+.success-thanks{display:none;margin:-14px 0 30px;color:#ffd3e0;font-weight:700;font-size:18px}
+.success-thanks.show{display:block;animation:successUp .7s cubic-bezier(.2,.8,.2,1) both}
+.success-card{position:relative;background:linear-gradient(160deg,rgba(22,16,34,.92),rgba(10,10,20,.86));border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:32px;backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s}
+.success-card:hover{transform:translateY(-4px)}
 .success-card.locked{border-color:rgba(255,45,120,.45)}
-.success-badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.success-code{display:none;margin:22px 0;padding:26px;border-radius:20px;background:linear-gradient(135deg,rgba(255,45,120,.22),rgba(124,58,237,.22));border:1px solid rgba(255,255,255,.28);text-align:center}
-.success-code small{display:block;color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
-.success-code strong{display:block;font-size:clamp(28px,5vw,46px);letter-spacing:.06em;word-break:break-all;line-height:1.15}
-.success-actions{display:none;gap:12px;flex-wrap:wrap;margin-top:18px}
-.success-photo{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.success-photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.success-card.verified{border-color:rgba(74,222,128,.65);animation:successPulse 1.4s ease-out 2}
+.success-badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.success-card.verified .success-badge{border-color:rgba(74,222,128,.7);color:#bbf7d0;background:rgba(34,197,94,.14)}
+.success-code{display:none;margin:20px 0 4px;padding:30px 24px;border-radius:20px;background:linear-gradient(135deg,rgba(255,45,120,.24),rgba(124,58,237,.24));border:1px solid rgba(255,255,255,.3);text-align:center}
+.success-code.show{display:block;animation:successPop .65s cubic-bezier(.2,.8,.2,1) both}
+.success-code small{display:block;color:#e9d5ff;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.success-code strong{display:block;font-size:clamp(30px,5vw,48px);letter-spacing:.06em;word-break:break-all;line-height:1.15}
+.success-actions{display:none;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.success-actions.show{display:flex;animation:successUp .6s .15s cubic-bezier(.2,.8,.2,1) both}
+.success-photo{margin:0;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 34px 90px rgba(0,0,0,.55);animation:successUp .9s .25s cubic-bezier(.2,.8,.2,1) both,successFloat 7s 1.2s ease-in-out infinite}
+.success-photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.success-photo:hover img{transform:scale(1.04)}
 .success-gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:16px}
 .success-gallery figure{margin:0;border-radius:18px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.14)}
-.success-gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+.success-gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.success-gallery figure:hover img{transform:scale(1.05);filter:brightness(1.08)}
 .success-gallery figcaption{position:absolute;left:14px;bottom:12px;font-weight:800;text-shadow:0 2px 14px #000}
-@media(max-width:860px){.success-grid,.success-gallery{grid-template-columns:1fr}.success-hero{padding-top:120px}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
+@media(max-width:900px){.success-grid{gap:36px}}
+@media(max-width:860px){.success-grid,.success-gallery{grid-template-columns:1fr}.success-hero{padding:92px 0 64px}.success-card{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){.success-hero:before,.success-hero:after,.success-copy>*,.success-photo,.success-code.show,.success-actions.show,.success-thanks.show{animation:none!important}}
 </style>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <section class="success-hero"><div class="wrap"><div class="success-grid">
-<div>
-<span class="kicker">Anime Lounge (Customizable)</span>
+<div class="success-copy">
+<div class="success-eyebrow"><span class="kicker">Anime Lounge (Customizable)</span></div>
 <h1 id="success-title">Private <span class="grad">delivery</span></h1>
-<p class="lede" id="status">Checking for a verified checkout…</p>
+<p class="lede success-lede" id="status">Checking for a verified checkout…</p>
+<p class="success-thanks" id="thanks-note">Thank you for supporting SuperBrine — enjoy the lounge! 🎉</p>
 <div class="success-card locked" id="claim-card">
 <span class="success-badge" id="claim-badge">🔒 Private delivery</span>
 <div class="success-code" id="codebox"><small>Your activation code — save it now · one PC</small><strong id="code"></strong>
@@ -47,16 +73,35 @@
 <div class="step reveal d2"><div class="n">03</div><h3>Activate</h3><p>Open Tekken Lounge Control Panel, paste the code and press Activate.</p></div>
 <div class="step reveal d3"><div class="n">04</div><h3>Install &amp; enter</h3><p>Close TEKKEN 8, press Install Mod, then open the game and walk into the lounge.</p></div></div>
 <div class="success-gallery" style="margin-top:34px">
-<figure><img src="/assets/infinite_tsukuyomi_1.webp" alt="Infinite Tsukuyomi" loading="lazy" width="1280" height="720"><figcaption>Infinite Tsukuyomi</figcaption></figure>
-<figure><img src="/assets/Ramen_shop.webp" alt="Ramen Shop" loading="lazy" width="1000" height="563"><figcaption>Ramen Shop</figcaption></figure>
-<figure><img src="/assets/mod-panel.webp" alt="Tekken Lounge Control Panel" loading="lazy" width="1000" height="563"><figcaption>Control Panel</figcaption></figure></div>
+<figure><img src="/assets/infinite-tsukuyomi.webp" alt="Infinite Tsukuyomi" loading="lazy" width="1344" height="756"><figcaption>Infinite Tsukuyomi</figcaption></figure>
+<figure><img src="/assets/ramen-shop.jpg" alt="Ramen Shop" loading="lazy" width="1344" height="756"><figcaption>Ramen Shop</figcaption></figure>
+<figure><img src="/assets/one-app-full-control.jpg" alt="Tekken Lounge Control Panel" loading="lazy" width="1309" height="736"><figcaption>Control Panel</figcaption></figure></div>
 <p style="color:var(--muted);margin-top:28px">Paid but lost the success link? Email <a href="mailto:support@superbrinetk.com">support@superbrinetk.com</a> with your checkout email, or open a ticket in the Discord server.</p>
 </div></section>
 <script>
 (function(){
 var pairs=[...new URLSearchParams(location.search).entries()];
-var status=document.getElementById('status'),tries=0;
+var status=document.getElementById('status'),tries=0,confettiDone=false;
 function locked(msg){status.textContent=msg;}
+function launchConfetti(){
+ if(confettiDone||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ confettiDone=true;
+ var c=document.getElementById('confetti'),x=c.getContext('2d'),W,H,parts=[],colors=['#ff2445','#ff4d8d','#7c3aed','#ffb020','#22d3ee','#4ade80','#ffffff'],start=null;
+ function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
+ size();addEventListener('resize',size);
+ for(var i=0;i<160;i++)parts.push({x:Math.random()*W,y:-30-Math.random()*H*.45,w:6+Math.random()*7,h:9+Math.random()*9,vy:2.2+Math.random()*3.2,vx:-1.1+Math.random()*2.2,rot:Math.random()*Math.PI,vr:-.12+Math.random()*.24,sway:Math.random()*Math.PI*2,col:colors[i%colors.length],round:Math.random()<.3});
+ function frame(t){
+  if(!start)start=t;var el=t-start;x.clearRect(0,0,W,H);
+  parts.forEach(function(p){
+   p.y+=p.vy;p.x+=p.vx+Math.sin(el/420+p.sway)*1.4;p.rot+=p.vr;
+   x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.globalAlpha=Math.max(0,1-Math.max(0,el-2600)/1100);x.fillStyle=p.col;
+   if(p.round){x.beginPath();x.arc(0,0,p.w/2,0,Math.PI*2);x.fill();}else x.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+   x.restore();
+  });
+  if(el<3900)requestAnimationFrame(frame);else{x.clearRect(0,0,W,H);removeEventListener('resize',size);}
+ }
+ requestAnimationFrame(frame);
+}
 function claim(){
  fetch('https://anime-lounge-license.superbrinetk.workers.dev/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pairs:pairs})})
  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
@@ -66,14 +111,16 @@ function claim(){
    document.title='Thank you — SuperBrineTK';
    status.textContent='Payment confirmed — your private delivery is ready.';
    document.getElementById('claim-badge').textContent='✓ Verified purchase';
-   document.getElementById('claim-card').classList.remove('locked');
+   var card=document.getElementById('claim-card');card.classList.remove('locked');card.classList.add('verified');
+   document.getElementById('thanks-note').classList.add('show');
    document.getElementById('locked-note').style.display='none';
    document.getElementById('locked-actions').style.display='none';
    document.getElementById('code').textContent=x.j.key;
-   document.getElementById('codebox').style.display='block';
-   document.getElementById('success-actions').style.display='flex';
+   document.getElementById('codebox').classList.add('show');
+   document.getElementById('success-actions').classList.add('show');
    var d=document.getElementById('download');d.href=x.j.app_download;
    history.replaceState(null,'',location.pathname);
+   launchConfetti();
   }else if(x.j&&x.j.error==='order_pending'&&++tries<15){
    status.textContent='Payment received, preparing your code…';setTimeout(claim,2000);
   }else{
