@@ -1,405 +1,52 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
-<title>Anime Lounge (Customizable) — by SuperBrineTK</title>
-<meta name="description" content="Anime Lounge (Customizable) for Tekken 8 by SuperBrineTK. Anime lounge, big-screen anime film with proximity audio, and the Tekken Lounge Control Panel app.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#f4f1ff; --muted:#c9c2e8; --faint:#9a92c4;
-  --pink:#ff2e88; --violet:#7c3aed; --cyan:#22d3ee; --gold:#ffb020;
-  --panel:rgba(24,16,52,.72); --panel2:rgba(36,24,76,.66);
-  --line:rgba(167,139,250,.28);
-  --radius:18px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; color:var(--ink);
-  font-family:"Barlow",system-ui,sans-serif; font-size:17px; line-height:1.55;
-  background:
-    radial-gradient(1100px 620px at 85% -10%, rgba(34,211,238,.34), transparent 60%),
-    radial-gradient(1000px 700px at -10% 18%, rgba(255,46,136,.36), transparent 58%),
-    radial-gradient(900px 900px at 55% 115%, rgba(124,58,237,.5), transparent 62%),
-    linear-gradient(160deg,#160a33 0%,#2a0f4d 38%,#3d1059 62%,#0d1b4c 100%);
-  background-attachment:fixed;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-}
-h1,h2,h3,.cond{font-family:"Barlow Condensed","Barlow",sans-serif; letter-spacing:.01em}
-a{color:var(--cyan)}
-img{max-width:100%;display:block}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-button,summary,input{min-height:40px}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
-
-/* top strip */
-.topbar{border-bottom:1px solid var(--line);background:rgba(13,7,34,.55);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
-.topbar .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-.brand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;letter-spacing:.06em}
-.brand em{font-style:normal;background:linear-gradient(90deg,var(--pink),#c084fc,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.topbar nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:9px 12px;border-radius:10px}
-.topbar nav a:hover{color:#fff;background:rgba(124,58,237,.35)}
-
-/* hero */
-.hero{padding:52px 0 30px}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#ffd7ea;background:rgba(255,46,136,.16);border:1px solid rgba(255,46,136,.45);padding:6px 12px;border-radius:999px}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-h1{font-size:clamp(52px,7.4vw,92px);line-height:.92;margin:16px 0 6px;font-weight:800;text-transform:uppercase}
-h1 .grad{background:linear-gradient(92deg,#ff5da2 0%,#c084fc 48%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.byline{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
-.byline b{color:#fff}
-.lede{color:var(--muted);font-size:19px;max-width:34em;margin:0 0 22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
-.chips li{font-size:14.5px;font-weight:600;color:#e7e2ff;background:rgba(124,58,237,.28);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-
-.buy-card{background:linear-gradient(165deg,rgba(58,32,110,.88),rgba(20,12,48,.92));border:1px solid rgba(192,132,252,.45);border-radius:var(--radius);padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.price{font-family:"Barlow Condensed",sans-serif;font-size:58px;font-weight:800;line-height:1}
-.price small{font-size:22px;color:var(--muted);font-weight:600}
-.preview-tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1c1038;background:linear-gradient(90deg,var(--gold),#ffd166);padding:4px 10px;border-radius:999px}
-.buy-note{color:var(--muted);font-size:15px;margin:8px 0 16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-radius:14px;padding:14px 22px;border:0;width:100%}
-.btn[disabled]{background:linear-gradient(90deg,#5b4a8a,#4a3d75);color:#cfc7ee;cursor:not-allowed;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.btn-discord{background:linear-gradient(90deg,#5865f2,#7c3aed);color:#fff;width:auto}
-.btn-discord:hover{filter:brightness(1.12)}
-.secure-line{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;color:var(--faint);font-size:14px;font-weight:600}
-.secure-line span{display:inline-flex;align-items:center;gap:6px}
-svg.ic{width:17px;height:17px;flex:none}
-
-.hero-shot{position:relative}
-.hero-shot figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(192,132,252,.5);box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 0 6px rgba(124,58,237,.14)}
-.hero-shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-.hero-shot figcaption{position:absolute;left:14px;bottom:14px;background:rgba(13,7,34,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14.5px;font-weight:600}
-.hero-shot figcaption b{color:var(--cyan)}
-
-/* sections */
-section{padding:44px 0 8px;border-radius:28px}
-#included{background:radial-gradient(720px 420px at 92% 0%,rgba(34,211,238,.20),transparent 62%),radial-gradient(640px 420px at 0% 100%,rgba(255,46,136,.18),transparent 60%)}
-#how{background:radial-gradient(720px 420px at 0% 0%,rgba(124,58,237,.30),transparent 62%),radial-gradient(640px 420px at 100% 100%,rgba(34,211,238,.18),transparent 60%)}
-#faq{background:radial-gradient(720px 460px at 100% 10%,rgba(255,46,136,.20),transparent 62%),radial-gradient(640px 420px at 0% 100%,rgba(124,58,237,.28),transparent 60%)}
-.sec-head{max-width:44em;margin-bottom:24px}
-.sec-head h2{font-size:clamp(36px,4.6vw,52px);text-transform:uppercase;font-weight:800;line-height:1;margin:0 0 8px}
-.sec-head p{color:var(--muted);margin:0;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;backdrop-filter:blur(8px)}
-.card .glyph{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(140deg,rgba(255,46,136,.85),rgba(124,58,237,.85))}
-.card:nth-child(3n+2) .glyph{background:linear-gradient(140deg,rgba(124,58,237,.9),rgba(34,211,238,.8))}
-.card:nth-child(3n) .glyph{background:linear-gradient(140deg,rgba(34,211,238,.85),rgba(255,46,136,.8))}
-.card .glyph svg{width:24px;height:24px;color:#fff}
-.card h3{font-size:25px;margin:0 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.card p{margin:0;color:var(--muted);font-size:16px}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:step;padding:0;margin:0;list-style:none}
-.steps li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;position:relative}
-.steps .num{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:800;line-height:1;background:linear-gradient(180deg,#ff5da2,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.steps h3{font-size:22px;margin:8px 0 5px;text-transform:uppercase}
-.steps p{margin:0;color:var(--muted);font-size:15.5px}
-.instant{margin-top:16px;display:flex;gap:12px;align-items:flex-start;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4);border-radius:var(--radius);padding:16px 20px;color:#d8f6fd}
-.instant svg{width:22px;height:22px;color:var(--cyan);flex:none;margin-top:2px}
-.instant p{margin:0}
-
-/* requirements + faq */
-.two{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
-.req{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.req li{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(167,139,250,.18);color:var(--muted)}
-.req li:last-child{border-bottom:0}
-.req b{color:#fff;min-width:118px;font-weight:700}
-details.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
-details.faq summary{cursor:pointer;font-weight:700;font-size:17.5px;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"+";font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1;color:var(--pink);flex:none}
-details.faq[open] summary::after{content:"–"}
-details.faq .a{padding:0 20px 18px;color:var(--muted)}
-details.faq .a p{margin:0}
-
-/* support */
-.support{margin:44px 0 8px;background:linear-gradient(120deg,rgba(88,101,242,.32),rgba(255,46,136,.24) 55%,rgba(34,211,238,.26));border:1px solid rgba(192,132,252,.5);border-radius:24px;padding:34px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
-.support h2{font-size:clamp(34px,4.4vw,48px);text-transform:uppercase;margin:0 0 6px;line-height:1}
-.support p{margin:0;color:#e3defc;max-width:36em}
-.support .spacer{flex:1}
-
-/* owner notes */
-.owner{margin:40px 0 0;border:1px dashed rgba(255,176,32,.55);border-radius:var(--radius);background:rgba(20,14,8,.42)}
-.owner>summary{cursor:pointer;padding:16px 22px;font-weight:700;color:#ffd166;list-style:none;display:flex;gap:10px;align-items:center}
-.owner>summary::-webkit-details-marker{display:none}
-.owner .body{padding:2px 22px 22px;color:#e8e2d2;font-size:16px}
-.owner h3{color:#fff;font-size:24px;text-transform:uppercase;margin:22px 0 8px}
-.owner p{margin:0 0 10px}
-.fee-table{display:grid;gap:8px;margin:12px 0}
-.fee-row{display:grid;grid-template-columns:1.15fr 1fr 1.5fr;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px}
-.fee-row b{color:#fff}
-.fee-row .fee{font-weight:700;color:var(--cyan)}
-.fee-row .note{color:#cfc9b8}
-.fee-row.rec{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.09)}
-.rec-tag{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#062a33;background:var(--cyan);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px}
-.price-lab{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
-.price-lab label{font-weight:700;color:#fff}
-.price-lab input{width:110px;font:inherit;font-weight:700;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 12px}
-.price-lab .nets{color:#cfc9b8;font-size:15.5px}
-.price-lab .nets b{color:#fff}
-.owner ol,.owner ul{margin:0 0 10px;padding-left:22px}
-.owner li{margin-bottom:6px}
-code{background:rgba(255,255,255,.1);padding:1px 7px;border-radius:6px;font-size:.92em}
-
-footer{margin-top:52px;border-top:1px solid var(--line);background:rgba(13,7,34,.55)}
-footer .wrap{padding-top:26px;padding-bottom:34px;color:var(--faint);font-size:14.5px;display:grid;gap:8px}
-footer .fbrand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;letter-spacing:.06em;color:var(--muted)}
-
-@media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .two{grid-template-columns:1fr}
-}
-@media (max-width:600px){
-  body{font-size:16px}
-  .hero{padding-top:34px}
-  .grid,.steps{grid-template-columns:1fr}
-  .fee-row{grid-template-columns:1fr;gap:4px}
-  .support{padding:24px 20px}
-  .btn-discord{width:100%}
-  .req b{min-width:96px}
-  .topbar nav a{padding:9px 8px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="/" style="color:#fff;text-decoration:none">SUPER<em>BRINE</em>TK</a>
-    <nav aria-label="Page">
-      <a href="/">Home</a><a href="/esports/">Esports</a><a href="/modding/">Modding</a><a href="#included">Included</a>
-      <a href="#how">How buying works</a>
-      <a href="#faq">FAQ</a>
-      <a href="#support">Support</a><a href="/socials/">Socials</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-grid">
-      <div>
-        <span class="badge"><span class="dot"></span> Store preview — checkout opening soon</span>
-        <h1>Anime <span class="grad">Lounge</span></h1>
-        <p class="byline">Customizable · by <b>SuperBrineTK</b></p>
-        <p class="lede">The Tekken Fight Lounge, rebuilt as an anime hangout. A full anime lounge, a big screen playing an anime film with sound that follows you around the room, and a control panel app to make it yours.</p>
-        <ul class="chips">
-          <li>Mod v1.0.111</li>
-          <li>Control Panel app v1.0.32</li>
-          <li>Tekken 8 · PC</li>
-          <li>1 activation code · 1 PC</li>
-        </ul>
-
-        <div class="buy-card">
-          <div class="price-row">
-            <div class="price"><span data-price>$4.99</span> <small>USD</small></div>
-            
-          </div>
-          <p class="buy-note">One-time payment. No subscription, no Patreon, no middleman shop — you buy it here, straight from SuperBrineTK.</p>
-          <button class="btn" type="button" disabled aria-disabled="true">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            Checkout opens after payment setup
-          </button>
-          <div class="secure-line">
-            <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg> Code emailed instantly</span>
-            <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg> Instant download</span>
-            <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg> Auto updates</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-shot">
-        <figure>
-          <img src="/assets/lounge.jpg" alt="The Anime Lounge in Tekken 8: a huge anime artwork covering the lounge floor, anime stickers across the carpet, arcade cabinets, and the BY SUPERBRINETK stage sign glowing in the background" width="1395" height="747">
-          <figcaption>In-game, no filters — <b>Anime Lounge</b></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-
-  <!-- INCLUDED -->
-  <section id="included">
-    <div class="sec-head">
-      <h2>What's included</h2>
-      <p>Everything installs and updates through the included app. No manual file hunting, no mod-manager setup.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
-        <h3>The Anime Lounge</h3>
-        <p>The full lounge reskin — anime floor art, stickers, stage, screens and lighting, all rebuilt around an anime theme.</p>
-      </article>
-      <article class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m10 9.5 5 2.5-5 2.5zM8 21h8"/></svg></div>
-        <h3>Big-screen anime film</h3>
-        <p>A default anime film plays on the lounge's big screen, with proximity audio — it gets louder as you walk closer, quieter as you move away.</p>
-      </article>
-      <article class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
-        <h3>Control Panel app</h3>
-        <p>Tekken Lounge Control Panel v1.0.32 — pick what plays on the screen, choose your video, and manage the mod from one window.</p>
-      </article>
-      <article class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></div>
-        <h3>Audio profiles</h3>
-        <p>Audio control settings and profiles for the screen sound, so the film sits exactly where you want it against the lounge music.</p>
-      </article>
-      <article class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></div>
-        <h3>F7, in and out</h3>
-        <p>Press F7 to minimize the panel or bring it back in front — switch videos without alt-tabbing through your desktop.</p>
-      </article>
-      <article class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div>
-        <h3>Auto update check</h3>
-        <p>The app checks for new versions of the app, the mod and the screen video, and updates them for you. Installs renamed and hidden, out of your way.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section id="how">
-    <div class="sec-head">
-      <h2>How buying works</h2>
-      <p>From payment to walking into your lounge in about two minutes. Delivery is automatic — nobody has to be awake for your code to arrive.</p>
-    </div>
-    <ol class="steps">
-      <li><div class="num">01</div><h3>Pay</h3><p>Check out securely by card on this page. One payment, <span data-price>$4.99</span> USD.</p></li>
-      <li><div class="num">02</div><h3>Code by email</h3><p>Your activation code is emailed to you instantly, the moment payment clears.</p></li>
-      <li><div class="num">03</div><h3>Download the app</h3><p>Grab the Tekken Lounge Control Panel from the link in your email.</p></li>
-      <li><div class="num">04</div><h3>Activate</h3><p>Enter your code in the app. It locks to your PC — one code, one computer.</p></li>
-      <li><div class="num">05</div><h3>Install &amp; play</h3><p>The app downloads and installs the mod and video for you. Open Tekken 8 and walk in.</p></li>
-    </ol>
-    <div class="instant">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      <p><strong>Keep your email safe.</strong> Your activation code lives in it. If it doesn't arrive within a few minutes, check spam — then ask in the Discord and it will be resent.</p>
-    </div>
-  </section>
-
-  <!-- REQUIREMENTS + FAQ -->
-  <section id="faq">
-    <div class="sec-head">
-      <h2>Before you buy</h2>
-      <p>The short version: Tekken 8 on PC, one PC per code, and a Discord if anything goes sideways.</p>
-    </div>
-    <div class="two">
-      <div class="card">
-        <h3 style="margin-bottom:6px">Requirements</h3>
-        <ul class="req">
-          <li><b>Game</b><span>Tekken 8 on PC (Steam)</span></li>
-          <li><b>System</b><span>Windows PC that runs Tekken 8</span></li>
-          <li><b>Internet</b><span>For activation, downloads and update checks</span></li>
-          <li><b>Code</b><span>1 activation code, locked to 1 PC</span></li>
-          <li><b>Versions</b><span>Mod v1.0.111 · Control Panel v1.0.32</span></li>
-        </ul>
-      </div>
-      <div>
-        <details class="faq">
-          <summary>Is this a subscription?</summary>
-          <div class="a"><p>No. One payment buys the mod, the app and their updates. There is no monthly fee and nothing renews.</p></div>
-        </details>
-        <details class="faq">
-          <summary>How fast do I get my code?</summary>
-          <div class="a"><p>Instantly. The moment your payment clears, your activation code and download link are emailed to you automatically — day or night.</p></div>
-        </details>
-        <details class="faq">
-          <summary>Can I use my code on two PCs?</summary>
-          <div class="a"><p>No — each code activates on one PC and locks to it. That is what keeps the mod from being passed around. Getting a new PC? Ask in the Discord about moving your activation.</p></div>
-        </details>
-        <details class="faq">
-          <summary>Do other players see my lounge?</summary>
-          <div class="a"><p>The lounge is a visual mod on your PC, so you see the anime lounge and hear the film. Other players in the same lounge see the standard lounge on their own screens.</p></div>
-        </details>
-        <details class="faq">
-          <summary>What if a Tekken 8 update breaks it?</summary>
-          <div class="a"><p>The app checks for updates automatically and installs new versions of the app, mod and video when they are ready — you don't have to re-download anything by hand.</p></div>
-        </details>
-        <details class="faq">
-          <summary>Can I change what's on the big screen?</summary>
-          <div class="a"><p>Yes. The Control Panel lets you select the screen video and set audio profiles, and F7 brings the panel in front whenever you want to switch.</p></div>
-        </details>
-        <details class="faq">
-          <summary>Refunds?</summary>
-          <div class="a"><p>If the mod won't run on your PC and support can't fix it, ask in the Discord. Codes that have been activated and used are not refundable — that's the trade-off of instant delivery.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- SUPPORT -->
-  <div class="support" id="support">
-    <div>
-      <h2>Stuck? Ask in the Discord</h2>
-      <p>Install help, activation problems, update news and new-version announcements all live in SuperBrineTK's Discord. Bring your order email if it's about a code.</p>
-    </div>
-    <div class="spacer"></div>
-    <a class="btn btn-discord" href="https://discord.com/invite/5cdFyqgjAZ" target="_blank" rel="noopener">
-      <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 4.5 2.3 15.6 15.6 0 0 0-13.4 0A18 18 0 0 1 10.8 3.4L10.6 3a19.7 19.7 0 0 0-4.9 1.5A20.4 20.4 0 0 0 2.2 18a19.9 19.9 0 0 0 6 3l.5-.7a12.9 12.9 0 0 1-1-1.6l.4-.3a14.2 14.2 0 0 0 12 0l.4.3c-.3.6-.7 1.1-1 1.6l.5.7a19.8 19.8 0 0 0 6-3 20.3 20.3 0 0 0-3.7-13.6ZM8.7 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.2-.9 2.3-2.1 2.3Zm6.6 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.2-.9 2.3-2.1 2.3Z"/></svg>
-      Join the Discord
-    </a>
-  </div>
-
-  <!-- OWNER NOTES (discreet, collapsed) -->
-  
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="fbrand">SUPERBRINETK</div>
-    <div>Anime Lounge (Customizable) — mod v1.0.111 · Tekken Lounge Control Panel v1.0.32 · <span data-price>$4.99</span> USD.</div>
-    <div>Fan-made mod. Not affiliated with, endorsed by, or connected to Bandai Namco Entertainment. Tekken 8 and Tekken Fight Lounge are trademarks of Bandai Namco Entertainment Inc. You need your own copy of Tekken 8 to use this mod.</div>
-    <div>Support: <a href="https://discord.com/invite/5cdFyqgjAZ" target="_blank" rel="noopener">discord.com/invite/5cdFyqgjAZ</a></div>
-  </div>
-</footer>
-
-<script>
-/* ============================================================
-   SHOP CONFIG — edit the price here, in this one spot.
-   PRICE_USD is the final price: $4.99 USD.
-   ============================================================ */
-var SHOP_CONFIG = {
-  PRICE_USD: 4.99,               /* final price: $4.99 USD */
-  CURRENCY: "USD",
-  CHECKOUT_LIVE: false,          /* flip to true only after Creem verification + code delivery proven */
-  CREEM_PAYMENT_LINK: "https://www.creem.io/product/prod_6HKu1Mri7P1gcWJQ4UkNKw"
-};
-
-function fmt(n){ return "$" + (Math.round(n * 100) / 100).toFixed(n % 1 === 0 ? 0 : 2); }
-
-function renderPrice(price){
-  var els = document.querySelectorAll("[data-price]");
-  for (var i = 0; i < els.length; i++) els[i].textContent = fmt(price);
-  var creem = price - (price * 0.039 + 0.40);
-  var paypal = price - (price * 0.044 + 0.30);
-  var net = document.getElementById("netLine");
-  if (net) net.innerHTML = "You keep about <b>" + fmt(creem) + "</b> per sale with Creem (before payout fee), vs <b>" + fmt(paypal) + "</b> with PayPal (before conversion + withdrawal).";
-}
-
-renderPrice(SHOP_CONFIG.PRICE_USD);
-
-var input = document.getElementById("priceInput");
-if (input) {
-  input.value = SHOP_CONFIG.PRICE_USD;
-  input.addEventListener("input", function(){
-    var v = parseFloat(input.value);
-    if (isFinite(v) && v > 0) renderPrice(v);
-  });
-}
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime Lounge (Customizable) — Tekken 8 Lounge Mod by SuperBrineTK</title><meta name="description" content="Turn the Tekken 8 lounge into an anime lounge: custom stage-screen video, proximity audio, game intro video and a control panel app. $4.99."><meta property="og:title" content="Anime Lounge (Customizable) — Tekken 8 Lounge Mod by SuperBrineTK"><meta property="og:description" content="Turn the Tekken 8 lounge into an anime lounge: custom stage-screen video, proximity audio, game intro video and a control panel app. $4.99."><meta property="og:image" content="https://superbrinetk.com/assets/mod-main.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div id="progress"></div><div id="glow"></div>
+<header class="topbar"><div class="wrap"><a class="brand" href="/">SUPERBRINE<em>TK</em></a><nav><a href="/" class="">Home</a><a href="/esports/" class="">Esports</a><a href="/modding/" class="">Modding</a><a href="/tekkenanimelounge/" class="on">Shop</a><a href="/socials/" class="">Socials</a></nav></div></header>
+<div class="hero"><div class="hero-bg" data-parallax="0.12" style="background-image:url(/assets/mod-main.jpg)"></div><div class="wrap">
+<div><span class="kicker">Tekken 8 Lounge Mod · $4.99</span><h1><span class="line"><span>Anime</span></span><span class="line"><span class="grad">Lounge</span></span></h1><p class="lede">Turn the Tekken 8 lounge into an anime lounge, made by SuperBrineTK. Custom stage-screen video, sound that follows the player, a game intro video option, and one simple control panel app.</p><div class="btns"><a class="btn" href="https://www.patreon.com/SuperBrine">Buy on Patreon — $4.99</a><a class="btn ghost" href="https://discord.com/invite/5cdFyqgjAZ">Discord support</a></div></div>
+<figure class="hero-card" style="margin:0"><img src="/assets/mod-main.jpg" alt="Anime Lounge — main hall"><figcaption>Anime Lounge — main hall</figcaption></figure></div></div><div class="marquee"><div>Custom stage video<b>✦</b>Proximity audio<b>✦</b>Turn mod off / on<b>✦</b>Easy updates<b>✦</b>One code · one PC<b>✦</b>App v1.0.87 · Mod v1.0.118<b>✦</b>Custom stage video<b>✦</b>Proximity audio<b>✦</b>Turn mod off / on<b>✦</b>Easy updates<b>✦</b>One code · one PC<b>✦</b>App v1.0.87 · Mod v1.0.118<b>✦</b></div></div><section><div class="wrap"><div class="sec-head reveal"><span class="kicker">Gallery</span><h2>Inside the <span class="grad">lounge</span></h2></div><div class="gallery">
+<figure class="wide reveal"><img src="/assets/mod-main.jpg" alt="Anime Lounge main hall" loading="lazy"><figcaption>Anime Lounge — main hall</figcaption></figure>
+<figure class="reveal d1"><img src="/assets/mod-posters.jpg" alt="Anime posters in the lounge" loading="lazy"><figcaption>Anime posters</figcaption></figure>
+<figure class="reveal d2"><img src="/assets/mod-third.jpg" alt="Lounge gaming area" loading="lazy"><figcaption>Gaming corner</figcaption></figure>
+<figure class="wide reveal"><img src="/assets/mod-fourth.jpg" alt="Ramen street outside the lounge" loading="lazy"><figcaption>Ramen street</figcaption></figure>
+<figure class="reveal d1"><img src="/assets/mod-panel.jpg" alt="Tekken Lounge Control Panel app" loading="lazy"><figcaption>Control Panel app</figcaption></figure>
+<figure class="reveal d2"><img src="/assets/lounge-beach.jpg" alt="Red-sky beach in the lounge" loading="lazy"><figcaption>Red-sky beach</figcaption></figure></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="grid2">
+<div class="reveal"><div class="sec-head" style="margin-bottom:18px"><span class="kicker">Features</span><h2>What buyers <span class="grad">get</span></h2></div>
+<ul class="checks">
+<li>Anime lounge look with custom stage screens</li>
+<li>Own video on the lounge stage screen, or the default anime video</li>
+<li>Stage-screen audio that gets louder as the player walks closer</li>
+<li>Own game intro video, or keep the original intro</li>
+<li>Turn Mod Off brings the original lounge back; Turn Mod On restores the anime lounge with no download</li>
+<li>Turning the mod off or on does not change the game intro setting</li>
+<li>Uninstall restores the original lounge — no Steam file verify needed</li>
+<li>Easy updates inside the app · App v1.0.87 · Mod v1.0.118</li></ul></div>
+<div class="price-card reveal d1"><span class="kicker">One-time purchase</span>
+<div class="price" style="margin-top:16px">$4.99</div><p style="color:var(--muted)">Anime Lounge (Customizable) by SuperBrineTK. One activation code works on one PC.</p>
+<div class="btns"><a class="btn" href="https://www.patreon.com/SuperBrine">Buy on Patreon</a><a class="btn ghost" href="https://discord.com/invite/5cdFyqgjAZ">Ask on Discord</a></div>
+<p style="color:var(--muted);font-size:15px">After purchase, message SuperBrine on Patreon or Discord with purchase proof to receive the activation code.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="kicker">Install</span><h2>Playing in <span class="grad">minutes</span></h2></div>
+<div class="steps">
+<div class="step reveal"><div class="n">01</div><h3>Download</h3><p>Download and extract the zip from Patreon.</p></div>
+<div class="step reveal d1"><div class="n">02</div><h3>Activate</h3><p>Open Tekken Lounge Control Panel, paste the activation code, press Activate.</p></div>
+<div class="step reveal d2"><div class="n">03</div><h3>Install</h3><p>Close TEKKEN 8, then press Install Mod in the app.</p></div>
+<div class="step reveal d3"><div class="n">04</div><h3>Enter</h3><p>Open TEKKEN 8 and walk into the anime lounge.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="split">
+<img class="shot reveal" src="/assets/mod-panel.jpg" alt="Tekken Lounge Control Panel app" loading="lazy">
+<div class="reveal d1"><span class="kicker">About the Windows warning</span><h2>Why SmartScreen <span class="grad">appears</span></h2>
+<p>Windows SmartScreen may show "Unknown publisher" when the app opens. That does not mean Windows found a virus. It shows because this is a new independent app, made by one person, without an expensive code-signing certificate, and with few downloads yet — so Windows does not know it yet.</p>
+<p>For v1.0.87, Microsoft's scan on VirusTotal was clean, and 69 out of 70 scanners said clean. Only download the app from the official SuperBrineTK Patreon or this shop, check the file name is Tekken Lounge Control Panel, and never run copies from random sites. If it came from here, press More info, then Run anyway.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="kicker">FAQ</span><h2>Good <span class="grad">questions</span></h2></div>
+<details class="reveal"><summary>Does it affect matches or other players?</summary><p>No. It is cosmetic only: lounge look, stage-screen video and audio. No gameplay advantage, no cheats, no automation.</p></details>
+<details class="reveal"><summary>Can the original lounge come back?</summary><p>Yes. Turn Mod Off restores the whole original lounge, and Uninstall removes the mod and restores the originals — without verifying game files through Steam.</p></details>
+<details class="reveal"><summary>How do updates work?</summary><p>The app checks for updates and installs new software and mod versions itself. Current: app v1.0.87, mod v1.0.118.</p></details>
+<details class="reveal"><summary>Need help?</summary><p>DM SuperBrine on Discord: SuperBrine, or join the server from the button above.</p></details></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="cta reveal"><h2>Ready to enter the lounge?</h2>
+<p>Anime Lounge (Customizable) — $4.99 on Patreon, with Discord support from SuperBrine himself.</p>
+<div class="btns" style="justify-content:center"><a class="btn" href="https://www.patreon.com/SuperBrine">Buy on Patreon — $4.99</a><a class="btn ghost" href="https://discord.com/invite/5cdFyqgjAZ">Discord support</a></div></div></div></section>
+<footer><div class="wrap"><div><div class="foot-brand">SUPERBRINETK</div>Tekken 8 pro · Alisa specialist · Cairo, Egypt</div>
+<div>Fan-made content. Tekken 8 belongs to Bandai Namco.<br>Not affiliated with Bandai Namco.</div></div></footer>
+<div id="lightbox"><img alt="Enlarged photo"></div><script src="/assets/site.js"></script></body></html>
