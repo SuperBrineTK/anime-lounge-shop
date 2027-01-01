@@ -27,8 +27,9 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.08);transform:translateY(-1p
 .rank-title{display:block;width:auto;height:52px;max-width:82%;object-fit:contain;margin:0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
 .marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.03);padding:13px 0;white-space:nowrap}
-.marquee div{display:inline-block;animation:scroll 26s linear infinite;font-family:Anton;text-transform:uppercase;letter-spacing:.14em;color:#cfc8dc}
-.marquee b{color:var(--red);margin:0 16px}@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee-track{display:flex;width:max-content;animation:marquee-scroll 78s linear infinite;font-family:Anton;text-transform:uppercase;letter-spacing:.14em;color:#cfc8dc;will-change:transform}
+.marquee-group{flex:0 0 auto;white-space:nowrap}
+.marquee b{color:var(--red);margin:0 16px}@keyframes marquee-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 section{padding:78px 0;position:relative;z-index:1}.sec-head{max-width:760px;margin-bottom:40px}.sec-head h2{font-size:clamp(38px,5.4vw,64px);margin:14px 0 10px}.sec-head p{color:var(--muted);margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;transition:.4s;position:relative;overflow:hidden}
