@@ -11,11 +11,12 @@ document.querySelectorAll('.gallery figure,.zoom').forEach(f=>f.addEventListener
 lb.addEventListener('click',()=>lb.classList.remove('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 const navItem=document.querySelector('.nav-item.has-dropdown');
-if(navItem){const navToggle=navItem.querySelector('.nav-toggle');
-const closeNav=()=>{navItem.classList.remove('open');navToggle.setAttribute('aria-expanded','false')};
-navToggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=navItem.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(open))});
+if(navItem){const navLink=navItem.querySelector(':scope > a');
+const closeNav=()=>{navItem.classList.remove('open');navLink.setAttribute('aria-expanded','false')};
+navLink.addEventListener('click',e=>{const touchNav=matchMedia('(hover:none),(pointer:coarse)').matches||innerWidth<=700;
+if(touchNav&&!navItem.classList.contains('open')){e.preventDefault();navItem.classList.add('open');navLink.setAttribute('aria-expanded','true')}});
 document.addEventListener('click',e=>{if(!navItem.contains(e.target))closeNav()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();navToggle.focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();navLink.focus()}});
 navItem.querySelectorAll('.nav-menu a').forEach(a=>a.addEventListener('click',closeNav));}
 
 
