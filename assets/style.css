@@ -1,5 +1,5 @@
 
-:root{--bg:#07070c;--bg2:#0d0a14;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--ink:#f7f4ef;--muted:#b9b3c4;--red:#ff2445;--pink:#ff4d8d;--violet:#7c3aed;--gold:#ffb020;--cyan:#22d3ee}
+:root{--bg:#07070c;--bg2:#0d0a14;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--ink:#f7f4ef;--muted:#b9b3c4;--red:#ff2445;--pink:#ff4d8d;--violet:#7c3aed;--gold:#ffb020;--bronze:#d08a4e;--cyan:#22d3ee}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1100px 600px at 85% -5%,rgba(255,36,69,.22),transparent 60%),radial-gradient(900px 700px at -10% 30%,rgba(124,58,237,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
 ::selection{background:var(--red);color:#fff}img{max-width:100%;display:block}a{color:var(--pink)}
 h1,h2,h3,.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em;font-weight:400;margin:0}
@@ -67,7 +67,7 @@ img[src$="hero-egypt.webp"]{object-position:50% 16%}img[src$="trophy.webp"],img[
 .gallery-shop figure.reveal,.gallery-shop figure.reveal.in{transform:none;transition:opacity .45s ease;transition-delay:0s}
 table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}tr{transition:.25s}tbody tr:hover{background:transparent}
-td.place{font-family:Anton;font-size:21px;color:#fff;white-space:nowrap}td.place.gold{color:var(--gold)}
+td.place{font-family:Anton;font-size:21px;color:#fff;white-space:nowrap}td.place.gold{color:var(--gold)}td.place.bronze{color:var(--bronze)}
 .price-card{text-align:left;background:linear-gradient(150deg,rgba(255,36,69,.18),rgba(124,58,237,.14)),var(--panel);border:1px solid rgba(255,77,141,.5);border-radius:24px;padding:34px}
 .price{font-family:Anton;font-size:74px;line-height:1}.price small{font-size:20px;color:var(--muted)}
 .checks{list-style:none;padding:0;margin:20px 0}.checks li{padding:7px 0 7px 32px;position:relative;color:#e6e0ef}.checks li:before{content:"✓";position:absolute;left:0;color:#fff;background:linear-gradient(135deg,var(--red),var(--pink));width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;top:9px}
